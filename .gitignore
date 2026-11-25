@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.env
+.env.*
+.streamlit/secrets.toml
+models/.release-*/
+.DS_Store

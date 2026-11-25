@@ -1,0 +1,162 @@
+[data-testid="stMainBlockContainer"] {
+    max-width: 1220px;
+    padding-top: 2.1rem;
+    padding-bottom: 4rem;
+}
+[data-testid="stSidebar"] {
+    border-right: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+[data-testid="stSidebarContent"] > div:first-child {
+    padding-top: 1.6rem;
+}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .3rem; }
+[data-testid="stSidebar"] [data-testid="stPageLink"] a {
+    min-height: 2.65rem;
+    border-radius: .65rem;
+    padding-inline: .65rem;
+    font-weight: 550;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stMainBlockContainer"] h2 { letter-spacing: -.035em; }
+.vl-brand { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.65rem; }
+.vl-brand-mark {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    color: #fff;
+    background: #5844ce;
+    display: grid;
+    place-content: center;
+    grid-template-columns: repeat(2, 7px);
+    gap: 3px;
+}
+.vl-brand-mark i { height: 7px; border-radius: 2px; background: currentColor; }
+.vl-brand-mark i:nth-child(2) { opacity: .45; }
+.vl-brand-mark i:nth-child(3) { opacity: .7; }
+.vl-brand-name { font-size: 1.55rem; font-weight: 780; letter-spacing: -.065em; line-height: 1; }
+.vl-brand-label, .vl-sidebar-label, .vl-kicker {
+    font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+    font-size: .68rem;
+    letter-spacing: .115em;
+    font-weight: 650;
+    text-transform: uppercase;
+}
+.vl-brand-label { margin-top: .36rem; opacity: .72; }
+.vl-sidebar-label { margin: 0 0 .25rem .65rem; opacity: .72; }
+.vl-sidebar-note {
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    margin-top: 1.45rem;
+    padding: 1.05rem .55rem 0;
+    font-size: .8rem;
+    line-height: 1.45;
+    opacity: .78;
+}
+.vl-sidebar-note strong { display: block; margin-bottom: .22rem; }
+.vl-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, .62fr);
+    gap: 2rem;
+    align-items: center;
+    background: radial-gradient(ellipse at 85% 36%, #dfd8ff 0, transparent 60%), #eeebff;
+    border: 1px solid #dfd9f8;
+    border-radius: 23px;
+    padding: clamp(1.4rem, 3.3vw, 3.3rem);
+    color: #221a47;
+}
+.vl-hero .vl-kicker { color: #5139a8; margin-bottom: .85rem; }
+.vl-hero h1, .vl-page h1 {
+    font-size: clamp(2.35rem, 5.2vw, 5rem);
+    font-weight: 780;
+    line-height: .99;
+    letter-spacing: -.073em;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+}
+.vl-hero p {
+    font-size: clamp(.94rem, 1.2vw, 1.125rem);
+    margin: 1rem 0 0;
+    max-width: 35em;
+    color: #4a4065;
+}
+.vl-hero-art {
+    width: min(100%, 292px);
+    margin: 0 auto;
+    padding: .9rem 1rem;
+    border-radius: 15px;
+    background: #241c47;
+    color: #f2edff;
+    box-shadow: 0 15px 32px #301e6730;
+    font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+}
+.vl-art-label, .vl-art-legend {
+    display: flex;
+    justify-content: space-between;
+    gap: .45rem;
+    font-size: .64rem;
+    letter-spacing: .04em;
+}
+.vl-art-label span:last-child, .vl-art-legend { color: #d0c5ed; }
+.vl-pixels {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: min(100%, 197px);
+    gap: 3px;
+    margin: .75rem auto;
+}
+.vl-pixels span { aspect-ratio: 1; border-radius: 3px; }
+.vl-intensity-bar {
+    flex: 1;
+    align-self: center;
+    height: 4px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #3d305d, #d4baff);
+}
+.vl-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+    margin: .15rem 0;
+}
+.vl-metric {
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 13px;
+    padding: .85rem 1rem;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.vl-metric > span { font-size: .78rem; font-weight: 600; }
+.vl-metric > strong {
+    display: block;
+    margin: .15rem 0;
+    font-size: clamp(1.3rem, 2.8vw, 2.05rem);
+    letter-spacing: -.06em;
+    line-height: 1.15;
+}
+.vl-metric > small { display: block; font-size: .74rem; opacity: .78; line-height: 1.3; }
+.vl-page { padding: .35rem 0 .65rem; }
+.vl-page .vl-kicker { opacity: .8; margin-bottom: .55rem; }
+.vl-page h1 { font-size: clamp(2.1rem, 4.3vw, 3.75rem); }
+.vl-page p { margin: .65rem 0 0; max-width: 70ch; opacity: .85; }
+.vl-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+    gap: .6rem;
+}
+.vl-gallery figure {
+    margin: 0;
+    padding: .42rem;
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: .7rem;
+}
+.vl-gallery img { width: 100%; display: block; border-radius: .4rem; }
+.vl-gallery figcaption { padding: .23rem 0 .04rem; text-align: center; font-size: .78rem; }
+@media (max-width: 1000px) {
+    [data-testid="stMainBlockContainer"] { padding-top: 3.25rem; }
+}
+@media (max-width: 700px) {
+    .vl-hero { grid-template-columns: 1fr; gap: 1.2rem; }
+    .vl-hero-art { width: min(100%, 245px); }
+    .vl-pixels { width: min(100%, 140px); }
+    .vl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

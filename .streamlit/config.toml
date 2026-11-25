@@ -1,0 +1,32 @@
+[theme]
+base = "light"
+primaryColor = "#5844CE"
+backgroundColor = "#F7F8FC"
+secondaryBackgroundColor = "#EDEEF7"
+textColor = "#19213B"
+font = "sans serif"
+headingFont = "sans serif"
+codeFont = "monospace"
+baseRadius = "medium"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0EDFF"
+
+[theme.dark]
+primaryColor = "#B4A6FF"
+backgroundColor = "#151726"
+secondaryBackgroundColor = "#25283C"
+textColor = "#F2F1FC"
+
+[theme.dark.sidebar]
+backgroundColor = "#1B1D2F"
+secondaryBackgroundColor = "#292840"
+
+[server]
+maxUploadSize = 5
+headless = true
+
+[browser]
+gatherUsageStats = false
