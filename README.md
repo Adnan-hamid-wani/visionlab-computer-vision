@@ -119,8 +119,10 @@ git push origin main
 1. Sign in to Streamlit Community Cloud and connect your GitHub account.
 2. Choose **Create app**, then **Deploy a public app from GitHub**.
 3. Select `Adnan-hamid-wani/visionlab-computer-vision`, branch `main`, and main file path `app.py`.
-4. In **Advanced settings**, choose **Python 3.12**. The app uses `requirements.txt` and the committed model artifacts.
+4. In **Advanced settings**, choose **Python 3.12** or **Python 3.14**. The app uses prebuilt packages from `requirements.txt` and the committed model artifacts. Use Python 3.12 to reproduce the original training environment.
 5. Deploy and open the resulting app. Check the overview accuracy and run a prediction. Replace the live demo placeholder above with the generated URL after verifying it. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+
+Community Cloud rebuilds an existing deployment when `requirements.txt` changes. If the previous dependency error remains visible, open **Manage app** and choose **Reboot app** from the overflow menu to retry the build. [Reboot an app](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/reboot-your-app).
 
 ## Limitations and future work
 
