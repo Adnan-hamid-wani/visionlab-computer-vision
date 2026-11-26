@@ -1,6 +1,7 @@
 """Streamlit presentation helpers shared by the five studio sections."""
 
 from base64 import b64encode
+from dataclasses import dataclass
 from html import escape
 from io import BytesIO
 
@@ -9,14 +10,23 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 from PIL import Image
+from streamlit.delta_generator import DeltaGenerator
 
 from src.artifacts import ArtifactError, ModelRelease, load_release
 from src.data import LABELS, DigitDataset, get_digits, to_uint8
+from src.drawing import drawing_input
 from src.imaging import ImageStages, PreprocessOptions, decode_upload, preprocess
 
 FEATURE_NAMES = {"pixels": "Raw pixels", "hog": "HOG"}
 ACCENT = "#7058E8"
 PLOT_CONFIG = {"displayModeBar": False, "scrollZoom": False}
+
+
+@dataclass(frozen=True)
+class SelectedImage:
+    stages: ImageStages
+    label: int | None
+    prediction_panel: DeltaGenerator | None = None
 
 
 @st.cache_resource(show_spinner="Loading the trained VisionLab model…")
@@ -117,9 +127,20 @@ def _controls(upload: bool, key: str) -> PreprocessOptions:
     return PreprocessOptions(polarity, threshold, cutoff, denoise, strength, center, mask)
 
 
-def image_input(key: str) -> tuple[ImageStages, int | None] | None:
+def image_input(key: str, *, allow_drawing: bool = False) -> SelectedImage | None:
     with st.container(border=True):
-        source = st.radio("Image source", ("Dataset sample", "Upload image"), horizontal=True, key=f"{key}_source")
+        sources = ["Dataset sample", "Upload image"]
+        if allow_drawing:
+            sources.append("Draw a digit")
+        source = st.radio("Image source", sources, horizontal=True, key=f"{key}_source")
+        if source == "Draw a digit":
+            pad, panel = st.columns([1, 2], gap="large")
+            with pad:
+                stages = drawing_input(f"{key}_drawing")
+            if stages is None:
+                panel.info("Draw one large digit for a clearer 8 × 8 model input.")
+                return None
+            return SelectedImage(stages, None, panel)
         is_upload = source == "Upload image"
         selected = None
         if is_upload:
@@ -139,7 +160,7 @@ def image_input(key: str) -> tuple[ImageStages, int | None] | None:
         except ValueError as exc:
             st.error(str(exc))
             return None
-    return stages, None if is_upload else int(data.targets[selected])
+    return SelectedImage(stages, None if is_upload else int(data.targets[selected]))
 
 
 def show_image(image: np.ndarray, caption: str, *, width: int = 176) -> None:

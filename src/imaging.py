@@ -1,5 +1,6 @@
-"""Validate uploaded images and convert them to the model's 8 × 8 input format."""
+"""Validate images and convert them to the model's 8 × 8 input format."""
 
+from base64 import b64decode
 from dataclasses import dataclass
 from io import BytesIO
 
@@ -14,6 +15,9 @@ MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_SIDE = 2048
 SUPPORTED_FORMATS = {"PNG", "JPEG", "WEBP"}
 WORK_SIZE = 64
+DRAWING_SIZE = 256
+DRAWING_PREFIX = "data:image/png;base64,"
+MAX_DRAWING_LENGTH = 384 * 1024
 
 
 @dataclass(frozen=True)
@@ -66,6 +70,25 @@ def decode_upload(content: bytes) -> np.ndarray:
         raise ValueError("Image dimensions exceed the supported limits.") from exc
     except (UnidentifiedImageError, OSError, SyntaxError) as exc:
         raise ValueError("The file could not be decoded as PNG, JPEG or WebP.") from exc
+
+
+def preprocess_drawing(value: str) -> ImageStages:
+    """Validate a submitted canvas PNG and prepare its dark ink for inference."""
+    invalid = "The drawing could not be read. Clear the pad and draw again."
+    if not isinstance(value, str) or len(value) > MAX_DRAWING_LENGTH or not value.startswith(DRAWING_PREFIX):
+        raise ValueError(invalid)
+
+    try:
+        content = b64decode(value[len(DRAWING_PREFIX):], validate=True)
+    except ValueError as exc:
+        raise ValueError(invalid) from exc
+    if not content.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError(invalid)
+
+    image = decode_upload(content)
+    if image.shape != (DRAWING_SIZE, DRAWING_SIZE, 3):
+        raise ValueError("The drawing has an unexpected size. Clear the pad and draw again.")
+    return preprocess(image, PreprocessOptions(polarity="dark"))
 
 
 def _border(image: np.ndarray) -> np.ndarray:

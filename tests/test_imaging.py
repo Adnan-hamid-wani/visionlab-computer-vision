@@ -1,11 +1,22 @@
+from base64 import b64encode
 from io import BytesIO
 
 import numpy as np
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from src.data import get_digits
-from src.imaging import MAX_IMAGE_SIDE, MAX_UPLOAD_BYTES, PreprocessOptions, decode_upload, preprocess
+from src.imaging import (
+    DRAWING_PREFIX,
+    DRAWING_SIZE,
+    MAX_DRAWING_LENGTH,
+    MAX_IMAGE_SIDE,
+    MAX_UPLOAD_BYTES,
+    PreprocessOptions,
+    decode_upload,
+    preprocess,
+    preprocess_drawing,
+)
 
 
 def encoded(image: Image.Image, format: str) -> bytes:
@@ -84,3 +95,34 @@ def test_wrong_array_and_options_are_rejected():
         preprocess(np.zeros((24, 24), dtype=np.uint8), PreprocessOptions())
     with pytest.raises(ValueError, match="denoising"):
         preprocess(stroke_image(), PreprocessOptions(denoise="median", strength=10))
+
+
+def canvas_value(image: Image.Image, format: str = "PNG") -> str:
+    return DRAWING_PREFIX + b64encode(encoded(image, format)).decode("ascii")
+
+
+def test_drawing_uses_the_shared_preprocessing_pipeline():
+    image = Image.new("RGBA", (DRAWING_SIZE, DRAWING_SIZE))
+    ImageDraw.Draw(image).line([(90, 75), (125, 48), (125, 200)], fill=(33, 26, 56, 255), width=20)
+    stages = preprocess_drawing(canvas_value(image))
+    expected = preprocess(decode_upload(encoded(image, "PNG")), PreprocessOptions(polarity="dark"))
+    assert stages.inverted
+    assert stages.processed.shape == (8, 8)
+    assert 0 < stages.processed.max() <= 16
+    np.testing.assert_array_equal(stages.processed, expected.processed)
+
+
+@pytest.mark.parametrize("payload", ["other", DRAWING_PREFIX + "invalid!", "x" * (MAX_DRAWING_LENGTH + 1)])
+def test_invalid_canvas_values_are_rejected(payload):
+    with pytest.raises(ValueError, match="drawing could not be read"):
+        preprocess_drawing(payload)
+
+
+def test_drawing_rejects_incorrect_format_dimensions_and_blank_canvas():
+    image = Image.new("RGB", (DRAWING_SIZE, DRAWING_SIZE), "white")
+    with pytest.raises(ValueError, match="drawing could not be read"):
+        preprocess_drawing(canvas_value(image, "JPEG"))
+    with pytest.raises(ValueError, match="unexpected size"):
+        preprocess_drawing(canvas_value(Image.new("RGB", (128, 128))))
+    with pytest.raises(ValueError, match="Too little contrast"):
+        preprocess_drawing(canvas_value(image))

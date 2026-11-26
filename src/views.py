@@ -65,7 +65,7 @@ def processing() -> None:
     if result is None:
         st.info("Choose a dataset digit or upload a single handwritten digit to inspect its processing stages.")
         return
-    stages, label = result
+    stages, label = result.stages, result.label
     st.subheader("Processing stages")
     panels = (
         ("Original", stages.original, "Decoded image or native dataset grid."),
@@ -104,20 +104,24 @@ def recognition() -> None:
         "Digit Recognition",
         "Inspect a prediction, compare the ten class scores, and measure how hiding parts of the digit affects the result.",
     )
-    result = image_input("recognition")
+    result = image_input("recognition", allow_drawing=True)
     if result is None:
-        st.info("Select a dataset example or upload an image to get a prediction.")
         return
-    stages, label = result
+    stages, label = result.stages, result.label
     prediction = predict_digit(release.model, stages.processed)
     is_probability = prediction.score_name == "Estimated probability"
 
-    st.subheader("Prediction")
-    image_col, score_col = st.columns([1, 2], gap="large")
+    image_col = result.prediction_panel
+    if image_col is None:
+        st.subheader("Prediction")
+        image_col, score_col = st.columns([1, 2], gap="large")
+    else:
+        st.subheader("Class scores")
+        score_col = st.container()
     with image_col, st.container(border=True):
         st.metric("Predicted digit", str(prediction.label))
         show_image(to_uint8(stages.processed), "Processed input for inference")
-        st.caption(f"Actual label: **{label}**" if label is not None else "Actual label unavailable for uploads.")
+        st.caption(f"Actual label: **{label}**" if label is not None else "Actual label unavailable for this input.")
         st.caption(release.report["selected"]["model"])
     with score_col:
         ranks = prediction.ranked_scores
@@ -144,7 +148,7 @@ def recognition() -> None:
     )
     st.info(
         f"{score_limit} The classifier always chooses a digit, even for unfamiliar inputs. "
-        "Uploads can differ from the dataset in handwriting style, framing, and lighting."
+        "Drawings and uploads can differ from the dataset in stroke shape, framing, or lighting."
     )
     with st.expander("See which patches influence the prediction"):
         effects = occlusion_map(release.model, stages.processed, prediction.label)

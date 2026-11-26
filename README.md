@@ -14,13 +14,15 @@ An interactive computer vision portfolio project built around a simple question.
 | --- | --- |
 | **Overview** | See real samples from every class, the selected pipeline, and the final test accuracy. |
 | **Image Processing Lab** | Follow a sample or upload through grayscale conversion, aspect-preserving resizing, denoising, thresholding, and an 8 × 8 model input. Inspect a HOG descriptor and change the preprocessing settings. |
-| **Digit Recognition** | View the predicted digit, its top-ranked classes, and a patch occlusion map showing how scores respond to hiding regions. |
+| **Digit Recognition** | Draw a digit with a mouse, stylus, or finger, upload an image, or pick a dataset example. View the prediction, its top-ranked classes, and a patch occlusion map. |
 | **Model Evaluation** | Compare six classifier and feature combinations by cross-validation. Inspect the winner’s confusion matrix, per-class report, and correct and incorrect held-out predictions. |
 | **Robustness Lab** | Add Gaussian noise, apply Gaussian blur, or rotate a held-out image. Run the same perturbation at seven levels across the full test split. |
 
 | Digit Recognition | Model Evaluation |
 | --- | --- |
-| ![Digit Recognition showing a processed digit and ten ranked SVM scores](docs/images/recognition.png) | ![Model Evaluation showing cross-validation metrics, a confusion matrix and a per-class report](docs/images/evaluation.png) |
+| ![Drawing pad with a handwritten 7, its prediction, and the 8 × 8 model input](docs/images/recognition.png) | ![Model Evaluation showing cross-validation metrics, a confusion matrix and a per-class report](docs/images/evaluation.png) |
+
+For a quick demo, open **Digit Recognition → Draw a digit**, write one large digit, and select **Predict digit**. Use **Clear** to try again. The app shows the 8 × 8 version it sent to the model. Accuracy on drawings remains unmeasured.
 
 ## Dataset and attribution
 
@@ -37,6 +39,7 @@ app.py                        Streamlit navigation and entry point
 src/
   data.py                     Bundled dataset and deterministic split
   imaging.py                  Upload validation and image processing stages
+  drawing.py, drawing_pad.*   Browser drawing pad for mouse, stylus, and touch
   features.py                 Pipeline transformer for pixels and HOG
   train.py                    Stratified model selection and release generation
   evaluation.py               Metrics and prediction records
@@ -49,7 +52,7 @@ notebooks/                    Executable exploration and model development walkt
 tests/                        Automated checks for data, preprocessing and inference
 ```
 
-For training, the native digit grid enters a scikit-learn `Pipeline` containing the feature transformer and classifier. For uploads, OpenCV and Pillow first prepare the image on a 64 × 64 canvas and average it down to the same 8 × 8 input format. Both inference paths then use the fitted pipeline. Streamlit caches the loaded release and runs inference without training. The included Joblib file is under 1 MB.
+For training, the native digit grid enters a scikit-learn `Pipeline` containing the feature transformer and classifier. For drawings and uploads, OpenCV and Pillow first prepare the image on a 64 × 64 canvas and average it down to the same 8 × 8 input format. All inputs then use the fitted pipeline. Streamlit caches the loaded release and runs inference without training. The included Joblib file is under 1 MB.
 
 ## Model development and measured results
 
