@@ -6,9 +6,9 @@
     display: block;
     width: 100%;
     height: auto;
-    background: white radial-gradient(circle, #e5e1f1 1px, transparent 1px) 0 0 / 16px 16px;
-    border-radius: 12px;
-    box-shadow: 0 0 0 1px #d3cedf;
+    background: #f9f7ef radial-gradient(circle, #d1d7c8 1px, transparent 1px) 0 0 / 16px 16px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px #a8b09f;
     cursor: crosshair;
     touch-action: none;
     user-select: none;
@@ -24,8 +24,8 @@
 .pad-actions button {
     min-height: 44px;
     padding: .45rem .9rem;
-    border: 1px solid currentColor;
-    border-radius: .55rem;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: .2rem;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -33,13 +33,13 @@
 }
 
 .pad-actions .predict {
-    border-color: #5844ce;
-    background: #5844ce;
+    border-color: #245f4c;
+    background: #245f4c;
     color: #fff;
 }
 
 .pad-actions button:focus-visible {
-    outline: 2px solid var(--st-primary-color, #5844ce);
+    outline: 2px solid var(--st-primary-color, #245f4c);
     outline-offset: 2px;
 }
 

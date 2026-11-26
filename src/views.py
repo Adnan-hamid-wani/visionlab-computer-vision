@@ -1,5 +1,7 @@
 """The five VisionLab application views."""
 
+from html import escape
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -32,10 +34,13 @@ def overview() -> None:
     held_out = release.report["held_out"]
     selected = release.report["selected"]
     example = data.images[np.flatnonzero(data.targets == 7)[0]]
+    pipeline = escape(f"{selected['model']} · {FEATURE_NAMES[selected['representation']]}")
     st.html(
-        '<section class="vl-hero"><div><div class="vl-kicker">Explainable computer vision</div>'
-        '<h1>From pixels to<br>predictions.</h1><p>Explore how handwritten digits become model inputs, '
-        'compare classifiers on real data, and see what changes when a digit is blurred, rotated, or noisy.</p>'
+        '<section class="vl-hero"><div><div class="vl-kicker">Scikit-learn Digits</div>'
+        '<h1>Handwritten<br>digits</h1><p>Inspect handwritten digits one pixel at a time. '
+        'Draw your own, follow it through the classifier, and see how noise, blur, or rotation affects the result.</p>'
+        '<dl class="vl-pipeline"><dt>Selected pipeline</dt>'
+        f'<dd><strong>{pipeline}</strong><small>Selected by mean macro F1 across five stratified training folds.</small></dd></dl>'
         f'</div>{digit_art(example, 7)}</section>'
     )
     metric_cards([
@@ -44,22 +49,15 @@ def overview() -> None:
         ("Image resolution", "8 × 8", "Grayscale intensity grid"),
         ("Held-out accuracy", f"{held_out['metrics']['accuracy']:.2%}", f"{held_out['count']} test images"),
     ])
-    st.subheader("Ten digits, sixty-four pixels each")
-    st.caption("One real example per class. Brighter pixels record stronger foreground intensity.")
+    st.subheader("Dataset samples")
+    st.caption("One 8 × 8 example per class. Brighter pixels contain more ink.")
     digit_gallery(data)
-    st.subheader("Selected pipeline")
-    st.markdown(
-        f"**{selected['model']} · {FEATURE_NAMES[selected['representation']]}**\n\n"
-        "Selected by mean macro F1 across five stratified training folds. "
-        "The held-out score above comes from one final evaluation."
-    )
 
 
 def processing() -> None:
     page_title(
-        "Preprocessing and features",
         "Image Processing Lab",
-        "Follow a digit from a source image to the 8 × 8 intensity grid the classifier can consume.",
+        "See how a digit is resized, cleaned up, and turned into the 8 × 8 grid the classifier reads.",
     )
     result = image_input("processing")
     if result is None:
@@ -100,9 +98,8 @@ def processing() -> None:
 def recognition() -> None:
     release = active_release()
     page_title(
-        "Inference and explanation",
         "Digit Recognition",
-        "Inspect a prediction, compare the ten class scores, and measure how hiding parts of the digit affects the result.",
+        "Draw, upload, or choose a digit to compare class scores and see which parts of the image affect the prediction.",
     )
     result = image_input("recognition", allow_drawing=True)
     if result is None:
@@ -134,7 +131,7 @@ def recognition() -> None:
             x=[value for _, value in ranks],
             y=[str(digit) for digit, _ in ranks],
             orientation="h",
-            marker_color=[ACCENT if digit == prediction.label else "#B2A8E1" for digit, _ in ranks],
+            marker_color=[ACCENT if digit == prediction.label else "#A4B7A7" for digit, _ in ranks],
             hovertemplate="Class %{y}<br>%{x:.3f}<extra></extra>",
         ))
         fig.update_xaxes(title=prediction.score_name, tickformat=".0%" if is_probability else None)
@@ -155,11 +152,11 @@ def recognition() -> None:
         limit = max(0.001, float(np.max(np.abs(effects))))
         fig = make_subplots(rows=1, cols=2, subplot_titles=("Processed input", "Score drop by patch"))
         fig.add_trace(go.Heatmap(
-            z=stages.processed, colorscale=[[0, "#151422"], [1, "#FFFFFF"]],
+            z=stages.processed, colorscale=[[0, "#161A17"], [1, "#FFFFFF"]],
             showscale=False, zmin=0, zmax=16, hovertemplate="Intensity %{z:.2f}<extra></extra>",
         ), row=1, col=1)
         fig.add_trace(go.Heatmap(
-            z=effects, colorscale=[[0, "#4574AD"], [0.5, "#F6F3FC"], [1, "#7B3DCB"]],
+            z=effects, colorscale=[[0, "#4E7892"], [0.5, "#F4F0E7"], [1, "#AD673D"]],
             zmin=-limit, zmax=limit, colorbar=dict(title="Score drop"),
             hovertemplate="Score drop %{z:.3f}<extra></extra>",
         ), row=1, col=2)
@@ -181,7 +178,6 @@ def evaluation() -> None:
     held = report["held_out"]
     metrics = held["metrics"]
     page_title(
-        "Model validation",
         "Model Evaluation",
         "Compare training-fold results, then inspect the selected pipeline’s final held-out performance.",
     )
@@ -217,8 +213,8 @@ def evaluation() -> None:
         labels = [str(label) for label in LABELS]
         fig = go.Figure(go.Heatmap(
             z=matrix, x=labels, y=labels, zmin=0,
-            colorscale=[[0, "#F0EDFC"], [.12, "#C7B9F5"], [1, "#997EEA"]],
-            text=matrix, texttemplate="%{text}", textfont=dict(color="#18122d", size=12),
+            colorscale=[[0, "#EDF0E8"], [.12, "#C9D6C4"], [1, "#8DAD8B"]],
+            text=matrix, texttemplate="%{text}", textfont=dict(color="#192A1D", size=12),
             hovertemplate="Actual %{y}<br>Predicted %{x}<br>Count %{z}<extra></extra>",
             showscale=False,
         ))
@@ -286,7 +282,6 @@ def robustness() -> None:
     release = active_release()
     data = get_digits()
     page_title(
-        "Sensitivity to image changes",
         "Robustness Lab",
         "Change a held-out image and measure how the same perturbation affects classification across the test split.",
     )
@@ -327,7 +322,7 @@ def robustness() -> None:
             name="Perturbed accuracy", line=dict(color=ACCENT, width=3),
             hovertemplate="Severity %{x}<br>Accuracy %{y:.2%}<extra></extra>",
         )
-        fig.add_hline(y=float(sweep.iloc[0]["accuracy"]), line_dash="dot", line_color="#8B819F")
+        fig.add_hline(y=float(sweep.iloc[0]["accuracy"]), line_dash="dot", line_color="#818C7B")
         fig.update_xaxes(title=f"Severity ({spec['unit']})")
         fig.update_yaxes(title="Accuracy", tickformat=".0%", range=[0, 1.035])
         plot(fig, "accuracy_sweep", height=315)

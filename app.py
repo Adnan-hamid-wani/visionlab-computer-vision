@@ -21,14 +21,12 @@ current = st.navigation(pages, position="hidden")
 with st.sidebar:
     st.html(
         '<div class="vl-brand"><div class="vl-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
-        '<div><div class="vl-brand-name">VisionLab</div><div class="vl-brand-label">Computer vision studio</div></div></div>'
-        '<div class="vl-sidebar-label">Workspace</div>'
+        '<div><div class="vl-brand-name">VisionLab</div><div class="vl-brand-label">Computer vision</div></div></div>'
     )
     for page in pages:
         st.page_link(page, width="stretch")
     st.html(
-        '<div class="vl-sidebar-note"><strong>Scikit-learn Digits</strong>'
-        'A hands-on study of handwritten digit recognition.</div>'
+        '<div class="vl-sidebar-note"><span>Dataset</span><strong>Scikit-learn Digits</strong></div>'
     )
 
 current.run()

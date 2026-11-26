@@ -18,7 +18,7 @@ from src.drawing import drawing_input
 from src.imaging import ImageStages, PreprocessOptions, decode_upload, preprocess
 
 FEATURE_NAMES = {"pixels": "Raw pixels", "hog": "HOG"}
-ACCENT = "#7058E8"
+ACCENT = "#367D61"
 PLOT_CONFIG = {"displayModeBar": False, "scrollZoom": False}
 
 
@@ -43,10 +43,9 @@ def active_release() -> ModelRelease:
         st.stop()
 
 
-def page_title(kicker: str, title: str, summary: str) -> None:
+def page_title(title: str, summary: str) -> None:
     st.html(
-        f'<div class="vl-page"><div class="vl-kicker">{escape(kicker)}</div>'
-        f'<h1>{escape(title)}</h1><p>{escape(summary)}</p></div>'
+        f'<header class="vl-page"><h1>{escape(title)}</h1><p>{escape(summary)}</p></header>'
     )
 
 
@@ -77,15 +76,14 @@ def digit_gallery(data: DigitDataset) -> None:
 def digit_art(image: np.ndarray, label: int) -> str:
     """Build the overview's large pixel grid from a real dataset sample."""
     cells = "".join(
-        f'<span style="background:rgb({57 + round(156 * v)},'
-        f'{45 + round(140 * v)},{88 + round(165 * v)})"></span>'
-        for v in image.ravel() / 16
+        f'<span style="--intensity:{round(100 * value / 16)}%"></span>'
+        for value in image.ravel()
     )
     return (
         f'<div class="vl-hero-art" role="img" aria-label="Intensity grid for a handwritten {label}">'
         f'<div class="vl-art-label"><strong>DIGIT {label}</strong><span>8 × 8 GRID</span></div>'
         f'<div class="vl-pixels">{cells}</div>'
-        '<div class="vl-art-legend"><span>0</span><span class="vl-intensity-bar"></span>'
+        '<div class="vl-art-legend"><span>Ink intensity</span><span>0</span><span class="vl-intensity-bar"></span>'
         '<span>16</span></div></div>'
     )
 

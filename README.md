@@ -22,6 +22,8 @@ An interactive computer vision portfolio project built around a simple question.
 | --- | --- |
 | ![Drawing pad with a handwritten 7, its prediction, and the 8 × 8 model input](docs/images/recognition.png) | ![Model Evaluation showing cross-validation metrics, a confusion matrix and a per-class report](docs/images/evaluation.png) |
 
+The display typeface is Peter Wiegel’s 5by7. [Typeface and original download](https://www.peter-wiegel.de/5by7.html) · [SIL Open Font License](static/5by7-LICENSE.txt).
+
 For a quick demo, open **Digit Recognition → Draw a digit**, write one large digit, and select **Predict digit**. Use **Clear** to try again. The app shows the 8 × 8 version it sent to the model. Accuracy on drawings remains unmeasured.
 
 ## Dataset and attribution
@@ -114,7 +116,7 @@ After making a change locally, commit the changed files and push to the existing
 
 ```bash
 git status --short
-git add app.py src tests notebooks models docs .streamlit README.md PROJECT_EXPLANATION.md INTERVIEW_PREPARATION.md requirements.txt requirements-dev.txt LICENSE .gitignore
+git add app.py src static tests notebooks models docs .streamlit README.md PROJECT_EXPLANATION.md INTERVIEW_PREPARATION.md requirements.txt requirements-dev.txt LICENSE .gitignore
 git commit -m "Update VisionLab"
 git push origin main
 ```

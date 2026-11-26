@@ -1,32 +1,40 @@
 [theme]
 base = "light"
-primaryColor = "#5844CE"
-backgroundColor = "#F7F8FC"
-secondaryBackgroundColor = "#EDEEF7"
-textColor = "#19213B"
+primaryColor = "#245F4C"
+backgroundColor = "#F5F3EA"
+secondaryBackgroundColor = "#EAE7DC"
+textColor = "#202B24"
 font = "sans serif"
-headingFont = "sans serif"
+headingFont = "FiveBySeven, monospace"
+headingFontSizes = ["2.6rem", "2rem", "1.55rem", "1.35rem", "1.15rem", "1rem"]
 codeFont = "monospace"
-baseRadius = "medium"
+baseRadius = "small"
 showWidgetBorder = true
 
+[[theme.fontFaces]]
+family = "FiveBySeven"
+url = "app/static/5by7-Bold.ttf"
+weight = 700
+style = "normal"
+
 [theme.sidebar]
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0EDFF"
+backgroundColor = "#ECE9DD"
+secondaryBackgroundColor = "#DFE7D9"
 
 [theme.dark]
-primaryColor = "#B4A6FF"
-backgroundColor = "#151726"
-secondaryBackgroundColor = "#25283C"
-textColor = "#F2F1FC"
+primaryColor = "#A9CB94"
+backgroundColor = "#161F19"
+secondaryBackgroundColor = "#232F26"
+textColor = "#EAEDE1"
 
 [theme.dark.sidebar]
-backgroundColor = "#1B1D2F"
-secondaryBackgroundColor = "#292840"
+backgroundColor = "#1D2820"
+secondaryBackgroundColor = "#293B2E"
 
 [server]
 maxUploadSize = 5
 headless = true
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
